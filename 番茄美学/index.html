@@ -1,0 +1,719 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>番茄美学🍅 · Fanqiemeixue | 指尖高级定制</title>
+  <meta name="description" content="番茄美学 - 高端美甲私定 / 个人形象展示 / 指尖高级美学" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Outfit:wght@300;400;600;700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="styles.css">
+  <noscript><link rel="stylesheet" href="styles.css"></noscript>
+</head>
+<body>
+
+<div class="loader" id="loader">
+  <div class="loader-bar"><div class="loader-bar-inner" id="loaderBar"></div></div>
+  <span>Loading</span>
+</div>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <div class="brand">FANQIEMEIXUE</div>
+    <div class="menu" id="menu">
+      <a href="#home" onclick="closeMenu()">首页</a>
+      <a href="#work" onclick="closeMenu()">作品展示</a>
+      <a href="#video" onclick="closeMenu()">视频展示</a>
+      <a href="#about" onclick="closeMenu()">店主介绍</a>
+      <a href="#contact" onclick="closeMenu()">联系合作</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="菜单">
+      <span></span><span></span><span></span>
+ </button>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <video autoplay muted loop playsinline webkit-playsinline x5-video-player-type="h5" x5-video-orientation="portrait" x5-video-player-fullscreen="true" x-webkit-airplay="deny" controlsList="nodownload" disablePictureInPicture disableRemotePlayback preload="auto" id="heroVideo" style="pointer-events:none">
+      <source src="shipin/1.mp4" type="video/mp4">Your browser does not support video.
+    </video>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge"><span></span> 指尖高级定制</div>
+    <h1>以指尖为画布<br><span class="gradient">以匠心造美学</span></h1>
+    <p class="hero-sub">
+      专注高端美甲私人定制、指尖美学设计与个人气质表达。以克制的审美、干净的构图和细腻的工艺，呈现独属于你的风格名片。
+    </p>
+    <div class="hero-actions">
+      <a href="#work" class="btn btn-primary">浏览作品 →</a>
+      <a href="#contact" class="btn btn-outline">预约定制</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="line"></div>
+  </div>
+</section>
+
+<section class="section" id="work">
+  <div class="container">
+    <div class="sec-header">
+      <div class="label">Portfolio</div>
+      <h2>作品展示</h2>
+      <p>以不同色调、质感与造型语言，展示美甲设计中的精致感、层次感与个人风格。</p>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="gallery" id="gallery"></div>
+    <div class="pagination" id="pagination"></div>
+  </div>
+</section>
+
+<section class="section" id="video">
+  <div class="container">
+    <div class="sec-header">
+      <div class="label">Showcase</div>
+      <h2>视频展示</h2>
+      <p>动态视角，感受指尖美学的细节与质感。</p>
+    </div>
+    <div class="video-showcase">
+  <!-- Animated glow -->
+  <div class="video-glow" id="videoGlow"></div>
+  <!-- Frame with animated border -->
+  <div class="video-frame">
+    <div class="video-player-wrap">
+      <div class="fader" id="videoFader">
+       <div class="video-placeholder" id="videoPlaceholder"><div class="vp-spinner"></div><span class="vp-text">Loading</span></div>
+       <video id="mainVideo" muted loop playsinline preload="metadata">
+          <source src="shipin/1.mp4" type="video/mp4">Your browser does not support video.
+        </video>
+      </div>
+      <div class="video-shimmer"></div>
+      <div class="video-title-overlay">
+        <span class="video-badge" id="videoBadge">01 / 04</span>
+        <span class="video-title-text" id="videoTitle">极简风尚·流光</span>
+      </div>
+      <div class="video-controls" id="videoControls">
+        <div class="video-controls-inner">
+          <button class="vc-btn" id="vcPlay" aria-label="播放/暂停">⏸</button>
+          <div class="video-progress">
+            <div class="video-progress-bar" id="progressBar">
+              <div class="video-progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+          <span class="video-counter" id="videoCounter">0:00 / 0:00</span>
+        </div>
+      </div>
+    </div>
+    <div class="video-thumbnails" id="videoThumbnails"></div>
+    <div class="auto-indicator">
+      <span class="auto-dot"></span>
+      <span>自动轮播</span>
+    </div>
+  </div>
+</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container">
+    <div class="sec-header">
+      <div class="label">About</div>
+      <h2>关于我</h2>
+      <p>用更真实的个人气质，构建品牌主页的识别度。</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-image">
+        <img src="zuozhe/hero.jpg" alt="个人照片" loading="lazy">
+      </div>
+      <div class="about-text">
+        <p>深耕高端美甲领域，专注指尖高级美学私定。</p>
+        <p>我相信好的美甲不只是装饰，而是一种与个人气质相匹配的视觉语言。通过色彩、线条、质感与比例的控制，让每一次呈现都自然、克制、耐看。</p>
+        <p>从前置精修、延长建构，到手绘高定、立体雕花与轻奢镶嵌，我更关注整体完成度与长期佩戴的舒适体验。</p>
+        <p>希望每一位来到这里的人，都能找到属于自己的指尖表达方式。不是跟随流行，而是建立真正适合自己的风格。</p>
+        <div class="about-tags">
+          <span>静谧</span>
+          <span>极简</span>
+          <span>高级感</span>
+          <span>氛围感</span>
+          <span>克制美学</span>
+          <span>个人定制</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="container">
+    <div class="sec-header">
+      <div class="label">Contact</div>
+      <h2>联系合作</h2>
+      <p>欢迎预约定制专属于你的指尖美学。</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <div class="info">
+          <label>微信</label>
+          <span>L15553737122</span>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/><line x1="17" y1="17" x2="22" y2="17"/></svg></div>
+        <div class="info">
+          <label>抖音</label>
+          <span>L15553737122</span>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div>
+        <div class="info">
+          <label>小红书</label>
+          <span>L15553737122</span>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg></div>
+        <div class="info">
+          <label>邮箱</label>
+          <span>fanqiemeixue@example.com</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="links">
+      <a href="#home" onclick="closeMenu()">首页</a>
+      <a href="#work" onclick="closeMenu()">作品</a>
+      <a href="#about" onclick="closeMenu()">作者</a>
+      <a href="#contact" onclick="closeMenu()">联系</a>
+    </div>
+    <p>Fanqiemeixue &copy; 2026 · 指尖高级美学</p>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+<button class="music-toggle" id="musicToggle" aria-label="背景音乐" style="position:fixed!important;bottom:32px!important;left:32px!important;z-index:60!important;">
+
+<div class="menu-overlay" id="menuOverlay"></div>
+  <span class="music-icon">♪</span>
+  <span class="music-bars">
+    <span class="music-bar"></span>
+    <span class="music-bar"></span>
+    <span class="music-bar"></span>
+    <span class="music-bar"></span>
+    <span class="music-bar"></span>
+  </span>
+</button>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lbClose">✕</button>
+  <button class="lightbox-nav lightbox-prev" id="lbPrev">‹</button>
+  <img id="lbImg" src="" alt="">
+  <button class="lightbox-nav lightbox-next" id="lbNext">›</button>
+  <div class="lightbox-counter" id="lbCounter"></div>
+</div>
+
+<script>
+var CATEGORIES = ['极简风尚','立体雕花','手绘设计','轻奢镶嵌','氛围感设计'];
+var TITLES = [
+  '极光幻彩 · Aurora Chrome','猫眼石光 · Cat Eye','浮雕蔷薇 · Rose Relief',
+  '镜面水银 · Mirror Silver','渐变星河 · Galaxy Ombre','贝壳镶嵌 · Shell Inlay',
+  '暗黑哥特 · Dark Gothic','璀璨星空 · Starry Sky','透感冰晶 · Ice Crystal',
+  '水墨丹青 · Ink Wash','琥珀凝光 · Amber Glow','丝绒雾面 · Velvet Matte',
+  '复古金箔 · Vintage Gold','珠光贝母 · Mother of Pearl','流光溢彩 · Flowing Light',
+  '马赛克拼贴 · Mosaic','韩式简约 · Korean Style','复古格纹 · Plaid Classic',
+  '奢华水钻 · Luxe Diamond','奶咖晕染 · Latte Blending','极细亮片 · Micro Glitter',
+  '蕾丝花边 · Lace Border','大理石纹 · Marble Vein','立体蝴蝶 · 3D Butterfly',
+  '霓虹撞色 · Neon Contrast','碎冰裂纹 · Cracked Ice','雾面豆沙 · Matte Bean',
+  '镜面豹纹 · Mirror Leopard','糖衣渐变 · Sugar Gradient','闪粉渐变 · Glitter Fade',
+  '几何拼接 · Geometric','极光粉 · Aurora Powder'
+];
+
+var projects = [];
+for (var i = 1; i <= 32; i++) {
+  projects.push({ id: i, image: 'zuopin/' + CATEGORIES[(i-1) % CATEGORIES.length] + '/' + i + '.jpg', title: TITLES[i-1], cat: CATEGORIES[(i-1) % CATEGORIES.length] });
+}
+
+var gallery = document.getElementById('gallery');
+var filtersEl = document.getElementById('filters');
+var paginationEl = document.getElementById('pagination');
+var activeCat = '全部';
+var currentPage = 1;
+var PAGE_SIZE = 8;
+
+function getPageSize() {
+  return window.innerWidth < 600 ? 6 : 8;
+}
+
+function getFiltered() {
+  return projects.filter(function(p) { return activeCat === '全部' || p.cat === activeCat; });
+}
+
+function buildFilters() {
+  var cats = ['全部'].concat(CATEGORIES);
+  filtersEl.innerHTML = cats.map(function(c) {
+    return '<button class="filter-btn' + (c===activeCat?' active':'') + '" data-cat="' + c + '">' + c + '</button>';
+  }).join('');
+  filtersEl.querySelectorAll('.filter-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      activeCat = btn.dataset.cat;
+      filtersEl.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      currentPage = 1;
+      renderGallery();
+      renderPagination();
+    });
+  });
+}
+
+function renderGallery() {
+  var filtered = getFiltered();
+  var ps = getPageSize();
+  var start = (currentPage - 1) * ps;
+  var pageItems = filtered.slice(start, start + ps);
+  gallery.innerHTML = pageItems.map(function(p) {
+    var numStr = p.id < 10 ? '0' + p.id : '' + p.id;
+    return '<div class="gallery-item" data-id="' + p.id + '" onclick="openLightbox(' + p.id + ')">' +
+      '<img src="' + p.image + '" alt="' + p.title + '" loading="lazy">' +
+      '<div class="overlay">' +
+        '<div class="num">#' + numStr + '</div>' +
+        '<div class="tag">' + p.title + '</div>' +
+      '</div></div>';
+  }).join('');
+}
+
+function renderPagination() {
+  var filtered = getFiltered();
+  var ps = getPageSize();
+  var totalPages = Math.ceil(filtered.length / ps) || 1;
+  if (currentPage > totalPages) currentPage = totalPages;
+
+  if (totalPages <= 1) {
+    paginationEl.innerHTML = '';
+    return;
+  }
+
+  var html = '';
+
+  // prev
+  html += '<button class="page-btn arrow" id="pagePrev"' + (currentPage <= 1 ? ' disabled' : '') + '>‹</button>';
+
+  // page numbers
+  html += '<div class="page-numbers">';
+  var range = getPageRange(currentPage, totalPages);
+  for (var r = 0; r < range.length; r++) {
+    if (range[r] === '...') {
+      html += '<span class="page-ellipsis">···</span>';
+    } else {
+      html += '<button class="page-btn' + (range[r] === currentPage ? ' active' : '') + '" data-page="' + range[r] + '">' + range[r] + '</button>';
+    }
+  }
+  html += '</div>';
+
+  // next
+  html += '<button class="page-btn arrow" id="pageNext"' + (currentPage >= totalPages ? ' disabled' : '') + '>›</button>';
+
+  // page info for mobile: compact
+  html += '<span class="page-info-mobile">' + currentPage + ' / ' + totalPages + '</span>';
+
+  paginationEl.innerHTML = html;
+
+  // event listeners
+  var prevBtn = document.getElementById('pagePrev');
+  var nextBtn = document.getElementById('pageNext');
+  if (prevBtn) prevBtn.addEventListener('click', function() { goToPage(currentPage - 1); });
+  if (nextBtn) nextBtn.addEventListener('click', function() { goToPage(currentPage + 1); });
+
+  paginationEl.querySelectorAll('.page-btn[data-page]').forEach(function(btn) {
+    btn.addEventListener('click', function() { goToPage(parseInt(btn.dataset.page)); });
+  });
+}
+
+function getPageRange(current, total) {
+  var pages = [];
+  if (total <= 5) {
+    for (var i = 1; i <= total; i++) pages.push(i);
+    return pages;
+  }
+  pages.push(1);
+  if (current > 3) pages.push('...');
+  var start = Math.max(2, current - 1);
+  var end = Math.min(total - 1, current + 1);
+  for (var j = start; j <= end; j++) pages.push(j);
+  if (current < total - 2) pages.push('...');
+  pages.push(total);
+  return pages;
+}
+
+function goToPage(page) {
+  var filtered = getFiltered();
+  var ps = getPageSize();
+  var totalPages = Math.ceil(filtered.length / ps) || 1;
+  if (page < 1 || page > totalPages || page === currentPage) return;
+  currentPage = page;
+  renderGallery();
+  renderPagination();
+  // scroll to top of gallery section smoothly
+  var workSection = document.getElementById('work');
+  if (workSection) {
+    workSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+buildFilters();
+renderGallery();
+renderPagination();
+
+// hamburger menu
+var hamburger = document.getElementById('hamburger');
+var menu = document.getElementById('menu');
+var menuOverlay = document.getElementById('menuOverlay');
+
+hamburger.addEventListener('click', function() {
+  hamburger.classList.toggle('open');
+  menu.classList.toggle('open');
+  menuOverlay.classList.toggle('open');
+  document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+});
+
+menuOverlay.addEventListener('click', function() {
+  closeMenu();
+});
+
+function closeMenu() {
+  hamburger.classList.remove('open');
+  menu.classList.remove('open');
+  menuOverlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+var lb = document.getElementById('lightbox');
+var lbImg = document.getElementById('lbImg');
+var lbCounter = document.getElementById('lbCounter');
+var lbIndex = 0;
+var lbItems = [];
+
+function openLightbox(id) {
+  lbItems = getFiltered();
+  for (var i = 0; i < lbItems.length; i++) {
+    if (lbItems[i].id === id) { lbIndex = i; break; }
+  }
+  lb.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  showLbImage();
+}
+
+function showLbImage() {
+  var p = lbItems[lbIndex];
+  if (!p) return;
+  lbImg.src = p.image;
+  lbImg.alt = p.title;
+  lbCounter.textContent = (lbIndex+1) + ' / ' + lbItems.length + ' · ' + p.title;
+}
+
+document.getElementById('lbClose').addEventListener('click', function() { closeLb(); });
+document.getElementById('lbPrev').addEventListener('click', function() {
+  lbIndex = (lbIndex - 1 + lbItems.length) % lbItems.length;
+  showLbImage();
+});
+document.getElementById('lbNext').addEventListener('click', function() {
+  lbIndex = (lbIndex + 1) % lbItems.length;
+  showLbImage();
+});
+
+// swipe support for lightbox on mobile
+var touchStartX = 0;
+lb.addEventListener('touchstart', function(e) {
+  touchStartX = e.changedTouches[0].screenX;
+}, { passive: true });
+lb.addEventListener('touchend', function(e) {
+  var diff = touchStartX - e.changedTouches[0].screenX;
+  if (Math.abs(diff) > 50) {
+    if (diff > 0) { lbIndex = (lbIndex + 1) % lbItems.length; }
+    else { lbIndex = (lbIndex - 1 + lbItems.length) % lbItems.length; }
+    showLbImage();
+  }
+}, { passive: true });
+
+document.addEventListener('keydown', function(e) {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLb();
+  if (e.key === 'ArrowLeft') { lbIndex = (lbIndex-1+lbItems.length)%lbItems.length; showLbImage(); }
+  if (e.key === 'ArrowRight') { lbIndex = (lbIndex+1)%lbItems.length; showLbImage(); }
+});
+lb.addEventListener('click', function(e) { if (e.target === lb) closeLb(); });
+
+function closeLb() {
+  lb.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: .08, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.section').forEach(function(el) { observer.observe(el); });
+
+var nav = document.getElementById('nav');
+window.addEventListener('scroll', function() {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+  document.getElementById('backTop').classList.toggle('show', window.scrollY > 500);
+});
+
+document.getElementById('backTop').addEventListener('click', function() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// close menu on scroll
+window.addEventListener('scroll', function() {
+  if (menu.classList.contains('open')) closeMenu();
+});
+
+window.addEventListener('load', function() {
+  var bar = document.getElementById('loaderBar');
+  bar.style.width = '60%';
+  setTimeout(function() { bar.style.width = '100%'; }, 200);
+  setTimeout(function() { document.getElementById('loader').classList.add('hide'); }, 800);
+});
+// 瞬间的永恒 — 钢琴曲
+var musicPlaying = false;
+var musicTimer = null;
+var audioCtx = null;
+var musicNodes = [];
+var musicBtn = document.getElementById('musicToggle');
+musicBtn.title = '瞬间的永恒 ♪';
+var BPM = 72;
+var BEAT_MS = 60000 / BPM;
+
+// Piano melody: [freq_hz, duration_beats] — 0 = rest
+var MELODY = [
+  [523.25,2],[659.25,1],[783.99,1.5],[659.25,0.5],[783.99,2],
+  [659.25,1],[523.25,1.5],[587.33,0.5],[659.25,2.5],[0,0.5],
+  [440.00,2],[523.25,1],[659.25,1.5],[523.25,0.5],[659.25,2],
+  [783.99,1],[880.00,1.5],[783.99,0.5],[659.25,2.5],[0,0.5],
+  [587.33,2],[783.99,1],[987.77,1.5],[783.99,0.5],[987.77,2],
+  [783.99,1],[659.25,1.5],[587.33,0.5],[523.25,2.5],[0,0.5],
+  [523.25,2],[659.25,1],[783.99,1.5],[659.25,0.5],[523.25,2],
+  [493.88,1],[440.00,1.5],[493.88,0.5],[523.25,2.5],[0,0.5],
+  [349.23,2],[440.00,1],[523.25,1.5],[659.25,0.5],[783.99,2],
+  [698.46,1],[659.25,1.5],[523.25,0.5],[440.00,2.5],[0,0.5],
+  [523.25,2],[659.25,1],[783.99,1.5],[880.00,0.5],[1046.50,2],
+  [783.99,1],[659.25,1.5],[523.25,0.5],[440.00,2.5],[0,0.5],
+];
+
+
+function playSong() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  musicPlaying = true;
+  musicBtn.classList.add('playing');
+  var ctx = audioCtx;
+  var master = ctx.createGain();
+  master.gain.value = 0.10;
+  master.connect(ctx.destination);
+  musicNodes.push(master);
+  t = 0;
+  MELODY.forEach(function(n) {
+    var freq = n[0], beats = n[1];
+    var dur = beats * BEAT_MS;
+    if (freq > 0) playPiano(ctx, master, freq, t, dur);
+    t += dur;
+  });
+  var total = 0;
+  MELODY.forEach(function(n) { total += n[1]; });
+  musicTimer = setTimeout(playSong, total * BEAT_MS + 200);
+}
+
+function playPiano(ctx, dest, freq, delayMs, durMs) {
+  var now = ctx.currentTime, s = now + delayMs/1000;
+  var durSec = durMs / 1000, e = s + durSec;
+  var g = ctx.createGain();
+  // piano envelope: quick attack, fast decay, quiet sustain
+  g.gain.setValueAtTime(0, s);
+  g.gain.linearRampToValueAtTime(0.07, s+0.008);
+  g.gain.linearRampToValueAtTime(0.015, s+0.4);
+  g.gain.setValueAtTime(0.015, e-0.06);
+  g.gain.linearRampToValueAtTime(0, e);
+  g.connect(dest);
+  musicNodes.push(g);
+  var o1 = ctx.createOscillator(); o1.type = 'sine'; o1.frequency.value = freq;
+  o1.connect(g); o1.start(s); o1.stop(e+0.05);
+  musicNodes.push(o1);
+  var o2 = ctx.createOscillator(); o2.type = 'sine'; o2.frequency.value = freq*2;
+  var g2 = ctx.createGain(); g2.gain.value = 0.10;
+  o2.connect(g2); g2.connect(g); o2.start(s); o2.stop(e+0.05);
+  musicNodes.push(o2, g2);
+}
+
+function stopSong() {
+  if (musicTimer) clearTimeout(musicTimer);
+  musicNodes.forEach(function(n) {
+    try { if (n.stop) n.stop(); else n.disconnect(); }
+    catch(e) {}
+  });
+  musicNodes = []; musicPlaying = false;
+  musicBtn.classList.remove('playing');
+  if (audioCtx && audioCtx.state !== 'closed') audioCtx.suspend();
+}
+
+musicBtn.addEventListener('click', function() {
+  if (musicPlaying) stopSong(); else playSong();
+});
+
+// auto-start on first user click
+var firstClick = function() {
+  if (!musicPlaying) playSong();
+  document.removeEventListener('click', firstClick);
+  document.removeEventListener('touchstart', firstClick);
+};
+document.addEventListener('click', firstClick);
+document.addEventListener('touchstart', firstClick);
+// === Video Showcase Carousel ===
+var videoList = [
+      // poster: auto-generated from first frame
+  { src: 'shipin/1.mp4', title: '极简风尚·流光' },
+  { src: 'shipin/2.mp4', title: '手绘设计·花卉' },
+  { src: 'shipin/3.mp4', title: '立体雕花·樱桃' },
+  { src: 'shipin/4.mp4', title: '轻奢镶嵌·璀璨' }
+];
+var currentVideo = 0, autoAdvance = true, isPlaying = true;
+var mainVideo = document.getElementById('mainVideo');
+var videoFader = document.getElementById('videoFader');
+var videoTitle = document.getElementById('videoTitle');
+var videoBadge = document.getElementById('videoBadge');
+var videoCounter = document.getElementById('videoCounter');
+var progressFill = document.getElementById('progressFill');
+var progressBar = document.getElementById('progressBar');
+var vcPlay = document.getElementById('vcPlay');
+var videoControls = document.getElementById('videoControls');
+var thumbnailsEl = document.getElementById('videoThumbnails');
+
+// Generate thumbnails
+videoList.forEach(function(v, i) {
+  var th = document.createElement('div');
+  th.className = 'video-thumb' + (i === 0 ? ' active' : '');
+  var vid = document.createElement('video');
+  vid.src = v.src; vid.muted = true; vid.preload = 'metadata'; vid.playsInline = true; vid.autoplay = false; vid.controlsList = 'nodownload'; vid.disablePictureInPicture = true; vid.disableRemotePlayback = true;
+  vid.addEventListener('loadeddata', function() { try { if (vid.readyState >= 2) vid.currentTime = 0.5; } catch(e){} });
+  var label = document.createElement('span');
+  label.className = 'thumb-label'; label.textContent = v.title;
+  var icon = document.createElement('span');
+  icon.className = 'play-icon'; icon.textContent = '▶';
+  th.appendChild(vid); th.appendChild(label); th.appendChild(icon);
+  (function(idx) { th.addEventListener('click', function() { switchVideo(idx); }); })(i);
+  thumbnailsEl.appendChild(th);
+});
+
+function switchVideo(index) {
+  if (index === currentVideo) return;
+  videoTitle.classList.add('slide-out');
+  videoFader.style.opacity = '0'; videoFader.style.pointerEvents = 'none';
+  setTimeout(function() {
+    currentVideo = index;
+    var sources = mainVideo.getElementsByTagName('source');
+    if (sources.length > 0) sources[0].src = videoList[index].src;
+    mainVideo.load();
+    if (isPlaying) mainVideo.play().catch(function(){});
+    videoTitle.textContent = videoList[index].title;
+    videoTitle.classList.remove('slide-out');
+    var num = (index + 1) < 10 ? '0' + (index + 1) : '' + (index + 1);
+    var total = videoList.length < 10 ? '0' + videoList.length : '' + videoList.length;
+    videoBadge.textContent = num + ' / ' + total;
+    thumbnailsEl.querySelectorAll('.video-thumb').forEach(function(t, ti) { t.classList.toggle('active', ti === index); });
+    videoFader.style.opacity = '1'; videoFader.style.pointerEvents = 'auto';
+    var ph2 = document.getElementById('videoPlaceholder');
+    if (ph2) { ph2.style.opacity = '1'; ph2.style.display = 'flex'; }
+  }, 400);
+}
+
+function formatTime(t) { if (!t || !isFinite(t)) return '0:00'; var m = Math.floor(t / 60); var s = Math.floor(t % 60); return m + ':' + (s < 10 ? '0' + s : '' + s); }
+
+// Play/Pause
+vcPlay.addEventListener('click', function(e) { e.stopPropagation();
+  if (isPlaying) { mainVideo.pause(); isPlaying = false; vcPlay.textContent = '▶'; }
+  else { mainVideo.play().catch(function(){}); isPlaying = true; vcPlay.textContent = '⏸'; }
+});
+
+// Progress + timer
+mainVideo.addEventListener('timeupdate', function() {
+  if (mainVideo.duration) {
+    progressFill.style.width = (mainVideo.currentTime / mainVideo.duration * 100) + '%';
+    videoCounter.textContent = formatTime(mainVideo.currentTime) + ' / ' + formatTime(mainVideo.duration);
+  }
+});
+mainVideo.addEventListener('loadedmetadata', function() { videoCounter.textContent = '0:00 / ' + formatTime(mainVideo.duration); });
+mainVideo.addEventListener('canplay', function() {
+  var ph = document.getElementById('videoPlaceholder');
+  if (ph) ph.style.opacity = '0';  setTimeout(function() { if (ph) ph.style.display = 'none'; }, 400);
+});
+mainVideo.addEventListener('waiting', function() {
+  var ph = document.getElementById('videoPlaceholder');
+  if (ph) { ph.style.opacity = '1'; ph.style.display = 'flex'; }
+});
+
+// Seek
+progressBar.addEventListener('click', function(e) {
+  var r = progressBar.getBoundingClientRect();
+  var x = (e.clientX - r.left) / r.width;
+  if (mainVideo.duration) mainVideo.currentTime = x * mainVideo.duration;
+});
+
+// Auto-advance on end
+mainVideo.addEventListener('ended', function() { if (autoAdvance) switchVideo((currentVideo + 1) % videoList.length); });
+
+// Controls show/hide
+var ctlTimeout;
+var playerWrap = document.querySelector('.video-player-wrap');
+function showControls() {
+  videoControls.classList.add('show');
+  if (ctlTimeout) clearTimeout(ctlTimeout);
+  ctlTimeout = setTimeout(function() { videoControls.classList.remove('show'); }, 3000);
+}
+playerWrap.addEventListener('mouseenter', showControls);
+playerWrap.addEventListener('mouseleave', function() { if (ctlTimeout) clearTimeout(ctlTimeout); videoControls.classList.remove('show'); });
+playerWrap.addEventListener('click', function(e) {
+  if (e.target.closest('.video-controls') || e.target.closest('.vc-btn')) return;
+  if (videoControls.classList.contains('show')) {
+    if (isPlaying) { mainVideo.pause(); isPlaying = false; vcPlay.textContent = '▶'; }
+    else { mainVideo.play().catch(function(){}); isPlaying = true; vcPlay.textContent = '⏸'; }
+  } else { showControls(); }
+});
+setTimeout(showControls, 2000);
+
+// Mobile gallery touch overlay toggle
+(function() {
+  if (typeof window !== "undefined" && "ontouchstart" in window) {
+    document.addEventListener("click", function(e) {
+      var item = e.target.closest(".gallery-item");
+      if (!item || e.target.closest(".lightbox")) return;
+      e.preventDefault();
+      var wasTapped = item.classList.contains("tapped");
+      [].forEach.call(document.querySelectorAll(".gallery-item.tapped"), function(el) { el.classList.remove("tapped"); });
+      if (!wasTapped) {
+        item.classList.add("tapped");
+        setTimeout(function() { item.classList.remove("tapped"); }, 3000);
+      }
+    });
+    var scrollT;
+    window.addEventListener("scroll", function() {
+      if (scrollT) clearTimeout(scrollT);
+      scrollT = setTimeout(function() {
+        [].forEach.call(document.querySelectorAll(".gallery-item.tapped"), function(el) { el.classList.remove("tapped"); });
+      }, 150);
+    }, { passive: true });
+  }
+})();
+</script>
+<script src="splash-cursor.js"></script>
+<script src="meteor.js"></script>
+</body>
+</html>
+        <video id="mainVideo" muted loop playsinline controlsList="nodownload" disablePictureInPicture disableRemotePlayback>
